@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Recognition</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='index.css') }}">
+    <script src="{{ url_for('static', filename='dropArea.js') }}"></script>
+</head>
+<body>
+    <h1><b>Image Recognition</b></h1>
+    <p id="intro"><strong>Upload your image for AI recognition</strong></p>
+    <div id="drop-zone">
+        <p>Drag or select an image.</p>
+    </div>
+    <div id="upload-form">
+        <form action="/recognize" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" id="file-input">
+            <input type="submit" value="Recognize">
+        </form>
+    </div>
+</body>
+</html>

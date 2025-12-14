@@ -1,0 +1,21 @@
+<html>  
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='index.css') }}">
+<head>  
+    <title>Image recognition</title>  
+</head>  
+<body> 
+    <h1>Image Recognition</h1>
+    <h2>Error</h2>
+    <p>{{ reason }}</p>
+    <h3>Upload another image</h3>
+    <div id="drop-zone">
+        <p>Drag or select an image.</p>
+    </div>
+    <div id="upload-form">
+        <form action="/recognize" method="post" enctype="multipart/form-data">
+            <input type="file" name='file' id="file-input">
+            <input type="submit" value="Recognize">
+        </form>
+    </div>
+</body>  
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Recognition</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='index.css') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='result.css') }}" />
+    <script src="{{ url_for('static', filename='dropArea.js') }}"></script>
+</head>
+<body>
+    <h1><b>Image Recognition</b></h1>
+    <div id="generation-stats">
+        <p><strong>The recognition process took {{ time_elapsed }} seconds.</strong></p>
+        <p><strong>The captioning process took {{ caption_time }} seconds.</strong></p>
+    </div>
+    <div id="main-content">
+        <div id="image-display">
+            <h2>Your Uploaded Image:</h2>
+            <img src="{{ image_path }}" alt="{{ image_path }}" />
+            <p>Caption from Salesforce/blip-image-captioning-base: <strong>{{ caption }}</strong></p>
+        </div>
+        <div id="result">
+            <h2>Recognition Result:</h2>
+            <p>Model Used: <strong>{{ model }}</strong></p>
+            <ul>
+                {% for class in result %}
+                <li>Class: <strong>{{ class.label }}</strong>, Confidence: <strong>{{ class.score }}</strong></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <h2>Upload Another Image</h2>
+    <div id="drop-zone">
+        <p>Drag or select an image.</p>
+    </div>
+    <div id="upload-form">
+        <form action="/recognize" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required />
+            <input type="submit" value="Recognize" />
+        </form>
+    </div>
+</body>
+</html>
